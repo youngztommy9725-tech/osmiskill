@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVE YOUR TOKEN — Coding Agent Skill (Antigravity · Claude · Codex)</title>
+  <meta name="description" content="Skill Markdown 84 dòng tối ưu token, kiểm soát context window và lập kế hoạch bằng file cho Antigravity, Claude Code, Codex CLI, OpenCode và Cursor. Cài 1 dòng vào đúng thư mục chuẩn, xác thực SHA-256." />
+  <meta name="theme-color" content="#090A0C" />
+  <meta property="og:title" content="SAVE YOUR TOKEN — Coding Agent Skill" />
+  <meta property="og:description" content="1 file SKILL.md (84 dòng · ~1,050 tokens) · Cài tự động vào đúng thư mục chuẩn của Antigravity, Claude Code, Codex, OpenCode, Cursor · Open-source GitHub Mirror." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090A0C;
+      --surface: #101216;
+      --surface-2: #161920;
+      --surface-3: #1C2029;
+      --border: #1F232C;
+      --border-strong: #2D3340;
+      --text: #F4F5F7;
+      --text-2: #C5CBD4;
+      --muted: #8A93A2;
+      --dim: #5B6370;
+      --accent: #34D399;
+      --accent-soft: rgba(52, 211, 153, 0.1);
+      --warn: #FBBF24;
+      --danger: #F87171;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); color-scheme: dark; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 420px at 18% -8%, rgba(52, 211, 153, 0.05), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 10, 12, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .brand-ver {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .nav-mid { display: flex; align-items: center; gap: 2px; }
+    .nav-mid a {
+      font-size: 13px; color: var(--muted); padding: 6px 10px; border-radius: 6px;
+      transition: color .14s, background .14s;
+    }
+    .nav-mid a:hover { color: var(--text); background: var(--surface); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-git {
+      height: 34px; padding: 0 12px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text-2); font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: border-color .14s, color .14s, background .14s;
+    }
+    .nav-git:hover { border-color: var(--muted); color: var(--text); background: var(--surface-2); }
+    .nav-install {
+      height: 34px; padding: 0 13px; border-radius: 7px;
+      border: 1px solid var(--text); background: var(--text); color: #090A0C;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: background .14s;
+    }
+    .nav-install:hover { background: #E3E6EC; }
+    .kbd {
+      font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 4px;
+      border: 1px solid rgba(9, 10, 12, 0.25); background: rgba(9, 10, 12, 0.08);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 40px; align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      margin-bottom: 18px;
+    }
+    .kicker b { color: var(--accent); font-weight: 500; }
+    h1 {
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 700; letter-spacing: -0.038em; line-height: 1.08;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 15.5px; color: var(--muted); max-width: 530px; margin-bottom: 26px;
+      line-height: 1.65;
+    }
+    .lead strong { color: var(--text-2); font-weight: 500; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn-primary {
+      height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--text);
+      background: var(--text); color: #090A0C;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .14s, transform .1s;
+    }
+    .btn-primary:hover { background: #E3E6EC; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-secondary {
+      height: 44px; padding: 0 16px; border-radius: 8px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .14s, border-color .14s;
+    }
+    .btn-secondary:hover { background: var(--surface-2); border-color: var(--muted); }
+    .btn-secondary:disabled, .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      font-family: var(--mono); font-size: 11.5px; color: var(--dim);
+      margin-bottom: 18px;
+    }
+    .meta-strip code { color: var(--text-2); }
+    .chodev-wrap { margin-top: 8px; display: flex; align-items: center; }
+
+    /* MINI GIT MIRROR CARD */
+    .mirror-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); overflow: hidden;
+    }
+    .mirror-top {
+      padding: 13px 16px; border-bottom: 1px solid var(--border); background: #0C0E12;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .repo-id {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 500;
+      min-width: 0;
+    }
+    .repo-id span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .branch-pill {
+      font-family: var(--mono); font-size: 10.5px; color: var(--accent);
+      padding: 2px 7px; border-radius: 4px; background: var(--accent-soft);
+      border: 1px solid rgba(52, 211, 153, 0.22); flex-shrink: 0;
+    }
+    .tree { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .tree-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 16px; font-family: var(--mono); font-size: 12px;
+      transition: background .12s;
+    }
+    .tree-row:hover { background: var(--surface-2); }
+    .tree-name { color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; }
+    .tree-meta { color: var(--dim); font-size: 11px; }
+    .kv { padding: 4px 16px; }
+    .kv-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11.5px;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-k { color: var(--dim); }
+    .kv-v { color: var(--text-2); text-align: right; }
+    .kv-v.ok { color: var(--accent); }
+    .mirror-foot {
+      padding: 12px 16px; border-top: 1px solid var(--border); background: #0C0E12;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .git-cta {
+      font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--text);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: var(--surface-2);
+      transition: border-color .14s, background .14s;
+    }
+    .git-cta:hover { border-color: var(--accent); background: var(--surface-3); }
+    .copy-mini {
+      flex-shrink: 0; font-family: var(--mono); font-size: 11px; color: var(--text-2);
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 5px 10px; cursor: pointer;
+      transition: border-color .14s, color .14s, background .14s;
+    }
+    .copy-mini:hover { border-color: var(--muted); color: var(--text); background: var(--surface-3); }
+
+    /* SECTIONS */
+    section.block { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .sec-k { font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .sec-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+    .sec-sub { font-size: 13.5px; color: var(--muted); max-width: 640px; margin-top: 6px; }
+
+    /* AGENT QUICK-INSTALL MATRIX */
+    .agent-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    .agent-card {
+      text-align: left; padding: 14px 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      cursor: pointer; transition: border-color .14s, background .14s;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .agent-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .agent-card.active {
+      border-color: var(--accent); background: rgba(52, 211, 153, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .agent-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .agent-key {
+      font-family: var(--mono); font-size: 10.5px; color: var(--dim);
+      padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
+    }
+    .agent-path {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .os-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: #0C0E12;
+    }
+    .os-tabs { display: inline-flex; gap: 4px; }
+    .os-btn {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      background: transparent; border: 1px solid transparent; border-radius: 5px;
+      padding: 4px 9px; cursor: pointer;
+    }
+    .os-btn.active { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
+    .cmd-box {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      overflow: hidden;
+    }
+    .cmd-pre {
+      padding: 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+      color: var(--text); overflow-x: auto; white-space: pre;
+      background: #0B0D11;
+    }
+    .install-actions {
+      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .install-hint { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .install-hint code { color: var(--accent); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* BEFORE / AFTER COMPARISON */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+    .cmp-card {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      overflow: hidden;
+    }
+    .cmp-head {
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: #0C0E12;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11.5px;
+    }
+    .cmp-bad { color: var(--danger); }
+    .cmp-good { color: var(--accent); }
+    .cmp-list { list-style: none; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .cmp-list li { line-height: 1.5; }
+    .cmp-list code { color: var(--text-2); }
+
+    /* SPEC TABLE */
+    .table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-family: var(--mono); font-size: 11px; color: var(--dim); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.06em; background: #0C0E12;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+    td .tag { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+    td .desc { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    td code { font-family: var(--mono); font-size: 11.5px; color: var(--text-2); }
+
+    /* AUDIT TOOL */
+    .audit-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
+    .panel {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel-head {
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: #0C0E12;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .panel-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .audit-input {
+      width: 100%; min-height: 230px; flex: 1; resize: vertical;
+      background: #0B0D11; color: var(--text); border: none; padding: 14px;
+      font-family: var(--mono); font-size: 12px; line-height: 1.55;
+    }
+    .audit-input:focus { outline: none; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .metric { padding: 14px 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .metric:nth-child(2n) { border-right: none; }
+    .metric:nth-last-child(-n+2) { border-bottom: none; }
+    .metric-k { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 4px; }
+    .metric-v { font-family: var(--mono); font-size: 19px; font-weight: 600; color: var(--text); }
+    .metric-v.ok { color: var(--accent); }
+    .metric-v.warn { color: var(--warn); }
+    .metric-v.bad { color: var(--danger); }
+    .findings { padding: 14px 16px; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--text-2); }
+    .findings li { padding-left: 14px; position: relative; line-height: 1.5; }
+    .findings li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--dim); }
+    .findings li.ok::before { background: var(--accent); }
+    .findings li.warn::before { background: var(--warn); }
+    .findings li.bad::before { background: var(--danger); }
+    .audit-foot {
+      margin-top: auto; padding: 10px 16px; border-top: 1px solid var(--border); background: #0C0E12;
+      font-family: var(--mono); font-size: 11px; color: var(--dim);
+    }
+
+    /* SOURCE VIEWER */
+    .source-pre {
+      max-height: 430px; overflow: auto; padding: 18px;
+      font-family: var(--mono); font-size: 12px; line-height: 1.62;
+      color: var(--text-2); background: #0B0D11; white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* INSTALL MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(5, 6, 8, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 640px; border-radius: 14px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border); background: #0C0E12;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .modal-close {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; font-family: var(--mono);
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--muted); }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .modal-foot {
+      padding: 12px 18px; border-top: 1px solid var(--border); background: #0C0E12;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11px; color: var(--dim);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: #14171F; color: var(--text);
+      font-family: var(--mono); font-size: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity .18s, transform .18s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 0 42px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 12px; color: var(--dim);
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a { color: var(--muted); transition: color .14s; }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 0 36px; gap: 28px; }
+      .agent-grid, .modal-agents { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .audit-grid { grid-template-columns: 1fr; }
+      .nav-mid { display: none; }
+      th, td { padding: 11px 12px; }
+    }
+    @media (max-width: 520px) {
+      .agent-grid, .modal-agents { grid-template-columns: 1fr; }
+      .nav-git span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SAVE YOUR TOKEN</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <nav class="nav-mid" aria-label="Điều hướng chính">
+        <a href="#install">Cài đặt</a>
+        <a href="#layers">5 Tầng</a>
+        <a href="#audit">Audit Prompt</a>
+        <a href="#source">SKILL.md</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-git" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>Go to Git to view</span>
+        </a>
+        <button class="nav-install" id="openModalTop" type="button">
+          Install Skill <span class="kbd">I</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kicker"><b>OSMI SKILL</b> · 84 LINES · ~1,050 TOKENS · SHA-256 VERIFIED</div>
+        <h1>SAVE YOUR TOKEN</h1>
+        <p class="lead">
+          1 file <strong>SKILL.md</strong> chuẩn hóa 5 tầng tối ưu token, kiểm soát context window và lập kế hoạch bằng file cho <strong>Antigravity, Claude Code, Codex CLI, OpenCode và Cursor</strong>. Bấm 1 phát chọn agent, cài thẳng vào thư mục chuẩn.
+        </p>
+        <div class="actions">
+          <button class="btn-primary" id="openModalHero" type="button">Install Skill (1-Click)</button>
+          <button class="btn-secondary" id="copySkillBtn" type="button">Copy SKILL.md</button>
+          <a class="btn-secondary" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">Go to Git to view &rarr;</a>
+        </div>
+        <div class="meta-strip">
+          <span>Modes: <code>eco</code> · <code>eco:strict</code> · <code>eco:audit</code></span>
+          <span>0 deps · 0 telemetry · MIT</span>
+        </div>
+        <div class="chodev-wrap">
+          <iframe
+            src="https://chodev.pro/embed/badge/save-your-token?theme=dark"
+            width="250"
+            height="54"
+            frameborder="0"
+            scrolling="no"
+            allowtransparency="true"
+            style="border:none; overflow:hidden; border-radius:14px; background:transparent;"
+            title="Featured on Chợ Dev"
+          >
+            <a href="https://chodev.pro/p/save-your-token" target="_blank" rel="noopener">Featured on Chợ Dev</a>
+          </iframe>
+        </div>
+      </div>
+
+      <aside class="mirror-card" aria-label="GitHub Mini Mirror &amp; Manifest">
+        <div class="mirror-top">
+          <a class="repo-id" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>youngztommy9725-tech/osmiskill</span>
+          </a>
+          <span class="branch-pill">main</span>
+        </div>
+
+        <div class="tree">
+          <a class="tree-row" href="./SKILL.md" target="_blank" rel="noopener">
+            <span class="tree-name">SKILL.md</span>
+            <span class="tree-meta">84 lines · 4.2 KB</span>
+          </a>
+          <a class="tree-row" href="./install.sh" target="_blank" rel="noopener">
+            <span class="tree-name">install.sh</span>
+            <span class="tree-meta">macOS / Linux / Termux</span>
+          </a>
+          <a class="tree-row" href="./install.ps1" target="_blank" rel="noopener">
+            <span class="tree-name">install.ps1</span>
+            <span class="tree-meta">Windows PowerShell</span>
+          </a>
+          <a class="tree-row" href="https://github.com/youngztommy9725-tech/osmiskill/blob/main/README.md" target="_blank" rel="noopener">
+            <span class="tree-name">README.md</span>
+            <span class="tree-meta">MIT License</span>
+          </a>
+        </div>
+
+        <div class="kv">
+          <div class="kv-row"><span class="kv-k">Footprint</span><span class="kv-v ok">~1,050 tokens (~4 chars/tok)</span></div>
+          <div class="kv-row"><span class="kv-k">Checksum</span><span class="kv-v" title="SHA-256">e856290e...42a5f00</span></div>
+        </div>
+
+        <div class="mirror-foot">
+          <a class="git-cta" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">
+            Go to Git to view &rarr;
+          </a>
+          <button class="copy-mini" id="copyShaBtn" type="button">Copy SHA-256</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="block" id="install">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">01 · Auto-Install theo thư mục chuẩn</div>
+          <h2>Chọn Coding Agent — tự cài vào đúng thư mục</h2>
+          <p class="sec-sub">Installer tự tải <code>SKILL.md</code>, xác thực đúng mã <code>SHA-256</code> rồi ghi vào đúng thư mục skill chuẩn của từng agent. Hỗ trợ cài trực tiếp từ trình duyệt (Chromium desktop) hoặc chạy 1 dòng trên terminal.</p>
+        </div>
+      </div>
+
+      <div class="agent-grid" id="mainAgentGrid"></div>
+
+      <div class="cmd-box">
+        <div class="os-bar">
+          <div class="os-tabs" role="tablist" aria-label="Hệ điều hành">
+            <button class="os-btn active" data-os="unix" type="button">macOS / Linux / Termux</button>
+            <button class="os-btn" data-os="win" type="button">Windows PowerShell</button>
+          </div>
+          <span style="font-family: var(--mono); font-size: 11px; color: var(--muted);">Đích: <code id="inlinePath" style="color: var(--text-2);"></code></span>
+        </div>
+        <pre class="cmd-pre" id="inlineCmd"></pre>
+        <div class="install-actions">
+          <span class="install-hint">Tự động verify <code>SHA-256</code> · Lưu trực tiếp hỗ trợ Chrome/Edge Desktop (thư mục project)</span>
+          <div class="btn-row">
+            <button class="copy-mini" id="inlineCopyBtn" type="button">Copy lệnh cài</button>
+            <button class="copy-mini" id="inlineFsBtn" type="button" title="Chỉ hỗ trợ Chrome/Edge Desktop cho thư mục project; với ~/.claude hãy dùng lệnh Auto-Install">Lưu thẳng vào thư mục</button>
+            <button class="copy-mini" id="inlineDlScriptBtn" type="button">Tải script cài (.sh)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="layers">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">02 · Kiến trúc 5 tầng</div>
+          <h2>Tổng hợp chuẩn kỹ thuật từ hệ sinh thái Coding Agent</h2>
+          <p class="sec-sub">Chắt lọc quy tắc hiệu quả nhất từ Caveman, RTK, Context-Mode, Graphify, Superpowers, GSD, Planning with Files và Token Optimizer thành 1 file Markdown duy nhất.</p>
+        </div>
+      </div>
+
+      <div class="compare-grid" aria-label="So sánh trước và sau khi dùng skill">
+        <div class="cmp-card">
+          <div class="cmp-head">
+            <span class="cmp-bad">Không dùng Skill (Mặc định)</span>
+            <span style="color: var(--dim);">Dễ tràn quota</span>
+          </div>
+          <ul class="cmp-list">
+            <li>- Đọc nguyên 3 file 800 dòng qua 3 lượt riêng lẻ</li>
+            <li>- Chạy <code>npm test</code> xả 1,200 dòng log vào context</li>
+            <li>- Trả lời dài dòng, lặp lại đề bài &amp; in cả file sau sửa</li>
+            <li>- Sau <code>/compact</code> quên tiến độ, phải giải thích lại</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-head">
+            <span class="cmp-good">Có SAVE YOUR TOKEN (eco)</span>
+            <span style="color: var(--dim);">Kiểm soát chặt</span>
+          </div>
+          <ul class="cmp-list">
+            <li>+ <code>rg -n</code> định vị trước, đọc song song đúng 60 dòng cần sửa</li>
+            <li>+ Gắn cờ gọn <code>--reporter=dot | tail -n 40</code>, log lớn ra <code>$TMPDIR</code></li>
+            <li>+ Chỉ xuất diff hunk + đường dẫn + nhãn <code>PASSED/FAILED</code></li>
+            <li>+ Ghi <code>PROJECT_STATE.md</code> (&lt;40 dòng), nối mạch ngay sau compact</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Tầng</th>
+              <th style="width: 34%;">Điểm rò rỉ token</th>
+              <th>Quy tắc trong SAVE YOUR TOKEN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Baseline Hygiene</strong><span class="tag">Ghost Tokens</span></td>
+              <td class="desc">File <code>CLAUDE.md</code> / <code>AGENTS.md</code> dài hàng trăm dòng + schema MCP không dùng bị gửi lại mỗi lượt.</td>
+              <td class="desc">Khống chế file rule &lt;80 dòng, state &lt;40 dòng; ưu tiên CLI trực tiếp (<code>git</code>, <code>rg</code>, <code>gh</code>) thay vì bật MCP rỗi.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Surgical Read</strong><span class="tag">Grep-then-Slice</span></td>
+              <td class="desc">Đọc nguyên file 500–2,000 dòng chỉ để sửa 1 hàm, hoặc tách 5 lượt đọc riêng làm nhân 5 lần context.</td>
+              <td class="desc">Tìm chính xác vị trí bằng <code>rg -n</code> trước, chỉ đọc khung 40–120 dòng quanh symbol; gom mọi lệnh đọc/tìm độc lập song song trong 1 turn.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Shell Filtering</strong><span class="tag">Output Bounds</span></td>
+              <td class="desc">Chạy <code>npm test</code>, build log, <code>git diff</code> không giới hạn xả hàng nghìn dòng vào context window.</td>
+              <td class="desc">Luôn gắn cờ gọn (<code>--quiet</code>, <code>--reporter=dot</code>, <code>git diff --stat</code>) hoặc pipe <code>tail -n 40</code>; log lớn đẩy ra <code>$TMPDIR</code> rồi lọc đúng lỗi đầu tiên.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Terse Diff Output</strong><span class="tag">Zero Filler</span></td>
+              <td class="desc">Agent lặp lại câu hỏi, viết mở/kết bài dài dòng và in lại toàn bộ file dù chỉ sửa vài dòng.</td>
+              <td class="desc">Bỏ lời thừa, chỉ xuất diff/hunk thay đổi; giữ nguyên độ chính xác kỹ thuật (đường dẫn, exit code, nhãn <code>PASSED</code>/<code>FAILED</code>/<code>NOT VERIFIED</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>5. File-Backed Plan</strong><span class="tag">Anti Context-Rot</span></td>
+              <td class="desc">Phiên dài &gt;30 lượt bị context rot, mất mạch sau <code>/compact</code> hoặc bị rác tìm kiếm làm nhiễu.</td>
+              <td class="desc">Lập kế hoạch 5 dòng trước khi sửa tác vụ phức tạp; ghi trạng thái vào <code>PROJECT_STATE.md</code> (&lt;40 dòng); tách khảo sát rộng sang subagent và compact đúng mốc phase.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="audit">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">03 · Prompt Auditor (100% Local)</div>
+          <h2>Kiểm tra độ phình file CLAUDE.md / AGENTS.md</h2>
+          <p class="sec-sub">Dán file rule hoặc system prompt vào ô bên dưới để ước tính chi phí nạp lặp qua 20 lượt chat và phát hiện điểm rò rỉ context. Xử lý 100% trên trình duyệt (0 KB gửi đi).</p>
+        </div>
+      </div>
+
+      <div class="audit-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Rule / System Prompt</span>
+            <div class="panel-btns">
+              <button class="copy-mini" id="presetBloatBtn" type="button">Mẫu bị phình</button>
+              <button class="copy-mini" id="presetSkillBtn" type="button">Mẫu SAVE YOUR TOKEN</button>
+              <button class="copy-mini" id="clearAuditBtn" type="button">Xóa</button>
+            </div>
+          </div>
+          <textarea class="audit-input" id="auditInput" placeholder="Dán nội dung CLAUDE.md, AGENTS.md hoặc system prompt vào đây..."></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>Kết quả ước tính</span>
+            <span id="auditStatus">Chờ dữ liệu</span>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-k">Số dòng</div>
+              <div class="metric-v" id="mLines">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Ước tính / lượt</div>
+              <div class="metric-v" id="mTokens">0 tok</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Tải lặp (20 lượt)</div>
+              <div class="metric-v" id="m20">0 tok</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Mức rủi ro</div>
+              <div class="metric-v" id="mGrade">—</div>
+            </div>
+          </div>
+          <ul class="findings" id="auditFindings">
+            <li>Dán file <code>CLAUDE.md</code> / <code>AGENTS.md</code> hoặc bấm 1 nút mẫu để kiểm tra.</li>
+          </ul>
+          <div class="audit-foot">Ước tính cục bộ: ~4 ký tự/token (chỉ mang tính tham khảo so với tokenizer riêng của từng model).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="source">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">04 · Mã nguồn trực tiếp</div>
+          <h2>Inspect SKILL.md</h2>
+        </div>
+        <div class="panel-btns">
+          <a class="copy-mini" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">Go to Git to view &rarr;</a>
+          <a class="copy-mini" href="./SKILL.md" download="SKILL.md">Tải SKILL.md</a>
+          <button class="copy-mini" id="copySourceBtn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="cmd-box">
+        <div class="os-bar">
+          <span style="font-family: var(--mono); font-size: 11.5px; color: var(--text-2);">/SKILL.md</span>
+          <span id="sourceMeta" style="font-family: var(--mono); font-size: 11.5px; color: var(--muted);">Đang tải...</span>
+        </div>
+        <pre class="source-pre" id="sourceViewer">Đang tải nội dung SKILL.md...</pre>
+      </div>
+    </section>
+
+    <footer>
+      <span>SAVE YOUR TOKEN v1.0.0 · KRYPT / OSMIUM</span>
+      <div class="foot-links">
+        <a href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener">GitHub Mirror</a>
+        <a href="https://osmigateway.vercel.app" target="_blank" rel="noopener">OSMI Gateway</a>
+        <a href="https://osmiagent.vercel.app" target="_blank" rel="noopener">OSMIUM App</a>
+        <a href="https://chat.zalo.me/0767104150" target="_blank" rel="noopener">Zalo Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 1-CLICK INSTALL MODAL -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Install SAVE YOUR TOKEN</span>
+        </div>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 13px; color: var(--muted);">Chọn Coding Agent (phím nhanh <code style="font-family:var(--mono); color:var(--text-2);">1–6</code>) để cài thẳng vào đúng thư mục chuẩn:</div>
+        <div class="modal-agents" id="modalAgentGrid"></div>
+        <div class="cmd-box">
+          <div class="os-bar">
+            <div class="os-tabs">
+              <button class="os-btn active" data-os="unix" type="button">macOS / Linux / Termux</button>
+              <button class="os-btn" data-os="win" type="button">Windows PS</button>
+            </div>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--muted);"><code id="modalPath" style="color: var(--text-2);"></code></span>
+          </div>
+          <pre class="cmd-pre" id="modalCmd"></pre>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="modalCopyBtn" type="button" style="height: 38px; padding: 0 15px; font-size: 13px;">Copy lệnh Auto-Install</button>
+          <button class="btn-secondary" id="modalFsBtn" type="button" style="height: 38px; padding: 0 14px; font-size: 13px;">Lưu thẳng vào thư mục</button>
+          <button class="btn-secondary" id="modalDlBtn" type="button" style="height: 38px; padding: 0 14px; font-size: 13px;">Tải file cài</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span>SHA-256 verified · Zero telemetry</span>
+        <a href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener" style="color: var(--text-2);">Go to Git to view &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const SHA256 = 'e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00';
+      const BASE = window.location.origin && window.location.origin.startsWith('http')
+        ? window.location.origin
+        : 'https://osmiskill.vercel.app';
+
+      const AGENTS = [
+        { id: 'antigravity', key: '1', name: 'Antigravity / OsmiCLI', path: '~/.agent/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
+        { id: 'claude',      key: '2', name: 'Claude Code',           path: '~/.claude/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
+        { id: 'codex',       key: '3', name: 'Codex CLI',             path: '~/.codex/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
+        { id: 'opencode',    key: '4', name: 'OpenCode',              path: '~/.config/opencode/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
+        { id: 'cursor',      key: '5', name: 'Cursor (Project)',      path: './.cursor/rules/save-your-token.mdc', subdir: '', file: 'save-your-token.mdc' },
+        { id: 'all',         key: '6', name: 'All Global Agents',     path: 'Antigravity + Claude + Codex + OpenCode', subdir: 'save-your-token', file: 'SKILL.md' }
+      ];
+
+      let activeAgent = 'antigravity';
+      let activeOs = /Win/i.test(navigator.platform || '') ? 'win' : 'unix';
+      let skillText = '';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function getAgent(id) {
+        return AGENTS.find(a => a.id === id) || AGENTS[0];
+      }
+
+      function getInstallCmd(agentId, os) {
+        if (os === 'win') {
+          return `$env:OSMI_AGENT="${agentId}"; irm ${BASE}/install.ps1 | iex`;
+        }
+        return `curl -fsSL ${BASE}/install.sh | sh -s -- ${agentId}`;
+      }
+
+      function renderAgentButtons(containerId) {
+        const wrap = $(containerId);
+        wrap.innerHTML = '';
+        AGENTS.forEach(a => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'agent-card' + (a.id === activeAgent ? ' active' : '');
+          btn.innerHTML = `<div class="agent-top"><span class="agent-name">${a.name}</span><span class="agent-key">${a.key}</span></div><span class="agent-path">${a.path}</span>`;
+          btn.addEventListener('click', () => {
+            activeAgent = a.id;
+            syncInstallUI();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function syncInstallUI() {
+        const ag = getAgent(activeAgent);
+        const cmd = getInstallCmd(activeAgent, activeOs);
+        renderAgentButtons('mainAgentGrid');
+        renderAgentButtons('modalAgentGrid');
+        $('inlinePath').textContent = ag.path;
+        $('inlineCmd').textContent = cmd;
+        $('modalPath').textContent = ag.path;
+        $('modalCmd').textContent = cmd;
+        $('inlineDlScriptBtn').textContent = activeOs === 'win' ? 'Tải script (.ps1)' : 'Tải script (.sh)';
+        document.querySelectorAll('.os-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-os') === activeOs);
+        });
+      }
+
+      document.querySelectorAll('.os-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeOs = btn.getAttribute('data-os');
+          syncInstallUI();
+        });
+      });
+
+      async function copyToClipboard(text, okMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+        } catch {
+          showToast('Không copy được — hãy chọn và copy thủ công');
+        }
+      }
+
+      async function ensureSkillLoaded() {
+        if (skillText) return skillText;
+        const res = await fetch('./SKILL.md');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        skillText = await res.text();
+        const lines = skillText.replace(/\r\n/g, '\n').split('\n').length;
+        $('sourceViewer').textContent = skillText;
+        $('sourceMeta').textContent = `${lines} dòng · ${skillText.length.toLocaleString('vi-VN')} ký tự`;
+        return skillText;
+      }
+
+      async function saveDirectToFolder() {
+        const ag = getAgent(activeAgent);
+        if (!window.showDirectoryPicker) {
+          showToast('Trình duyệt không hỗ trợ ghi thư mục trực tiếp — dùng lệnh Auto-Install');
+          return;
+        }
+        try {
+          const content = await ensureSkillLoaded();
+          const rootHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          let targetDir = rootHandle;
+          if (ag.subdir) {
+            targetDir = await rootHandle.getDirectoryHandle(ag.subdir, { create: true });
+          }
+          const fileHandle = await targetDir.getFileHandle(ag.file, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          showToast(`Đã lưu ${ag.subdir ? ag.subdir + '/' : ''}${ag.file} thành công`);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('Không ghi được thư mục — hãy dùng lệnh Auto-Install');
+        }
+      }
+
+      function downloadAgentScript() {
+        const ag = getAgent(activeAgent);
+        const isWin = activeOs === 'win';
+        const content = isWin
+          ? `$env:OSMI_AGENT="${ag.id}"\nirm ${BASE}/install.ps1 | iex\n`
+          : `#!/usr/bin/env sh\nset -eu\ncurl -fsSL ${BASE}/install.sh | sh -s -- ${ag.id}\n`;
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `install-save-your-token-${ag.id}.${isWin ? 'ps1' : 'sh'}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Đã tải ${a.download}`);
+      }
+
+      // Modal controls
+      const modal = $('installModal');
+      function openModal() { modal.classList.add('open'); }
+      function closeModal() { modal.classList.remove('open'); }
+      $('openModalTop').addEventListener('click', openModal);
+      $('openModalHero').addEventListener('click', openModal);
+      $('closeModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const typing = tag === 'TEXTAREA' || tag === 'INPUT';
+        if (e.key === 'Escape' && modal.classList.contains('open')) { closeModal(); return; }
+        if (typing) return;
+        if (e.key.toLowerCase() === 'i' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          openModal();
+          return;
+        }
+        const match = AGENTS.find(a => a.key === e.key);
+        if (match && modal.classList.contains('open')) {
+          activeAgent = match.id;
+          syncInstallUI();
+        }
+      });
+
+      $('inlineCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs), `Đã copy lệnh cài cho ${getAgent(activeAgent).name}`));
+      $('modalCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs), `Đã copy lệnh cài cho ${getAgent(activeAgent).name}`));
+      $('inlineFsBtn').addEventListener('click', saveDirectToFolder);
+      $('modalFsBtn').addEventListener('click', saveDirectToFolder);
+      $('inlineDlScriptBtn').addEventListener('click', downloadAgentScript);
+      $('modalDlBtn').addEventListener('click', downloadAgentScript);
+      $('copyShaBtn').addEventListener('click', () => copyToClipboard(SHA256, 'Đã copy SHA-256'));
+
+      $('copySkillBtn').addEventListener('click', async () => {
+        try {
+          const txt = await ensureSkillLoaded();
+          await copyToClipboard(txt, 'Đã copy toàn bộ SKILL.md');
+        } catch { showToast('Không tải được SKILL.md'); }
+      });
+      $('copySourceBtn').addEventListener('click', async () => {
+        try {
+          const txt = await ensureSkillLoaded();
+          await copyToClipboard(txt, 'Đã copy SKILL.md');
+        } catch {}
+      });
+
+      ensureSkillLoaded().catch(() => {
+        $('sourceViewer').textContent = 'Không tải được ./SKILL.md. Hãy mở trực tiếp file SKILL.md.';
+        $('sourceMeta').textContent = 'Lỗi tải';
+      });
+      syncInstallUI();
+
+      // Local Prompt Auditor
+      const BLOAT_SAMPLE = [
+        '# PROJECT RULES (EXAMPLE BLOATED CLAUDE.MD)',
+        'You are an extraordinarily helpful, friendly, thorough world-class principal software architect.',
+        'Always greet the user warmly, restate their question in full detail, and explain every single step before and after running commands.',
+        'Always read the entire file from top to bottom before editing anything so you never miss context.',
+        'When running tests, always run the full verbose test suite with full stack traces and debug logs enabled.',
+        ...Array.from({ length: 145 }, (_, i) => `- Convention #${i + 1}: Make sure to follow clean code guidelines, document every variable, and write verbose summaries for every tool call.`)
+      ].join('\n');
+
+      function runAudit(raw) {
+        const text = raw.trim();
+        const findings = $('auditFindings');
+        findings.innerHTML = '';
+        if (!text) {
+          $('mLines').textContent = '0';
+          $('mTokens').textContent = '0 tok';
+          $('m20').textContent = '0 tok';
+          $('mGrade').textContent = '—';
+          $('mGrade').className = 'metric-v';
+          $('auditStatus').textContent = 'Chờ dữ liệu';
+          const li = document.createElement('li');
+          li.textContent = 'Dán file CLAUDE.md / AGENTS.md hoặc bấm 1 nút mẫu để kiểm tra.';
+          findings.appendChild(li);
+          return;
+        }
+
+        const lines = text.split(/\r?\n/);
+        const lineCount = lines.length;
+        const estTok = Math.ceil(text.length / 4);
+        const est20 = estTok * 20;
+
+        $('mLines').textContent = lineCount.toLocaleString('vi-VN');
+        $('mTokens').textContent = '~' + estTok.toLocaleString('vi-VN') + ' tok';
+        $('m20').textContent = '~' + est20.toLocaleString('vi-VN') + ' tok';
+
+        const notes = [];
+        let score = 0;
+
+        if (lineCount > 150) {
+          score += 2;
+          notes.push({ cls: 'bad', msg: `File dài ${lineCount} dòng (>150): dễ tạo ghost tokens cố định ở mọi lượt chat. Nên tách tài liệu dài sang file đọc khi cần.` });
+        } else if (lineCount > 90) {
+          score += 1;
+          notes.push({ cls: 'warn', msg: `File dài ${lineCount} dòng (>90): cân nhắc rút gọn xuống <80 dòng cho rule cốt lõi.` });
+        } else {
+          notes.push({ cls: 'ok', msg: `Độ dài gọn (${lineCount} dòng), phù hợp nạp nền cho mỗi phiên.` });
+        }
+
+        const normLines = lines.map(l => l.trim().toLowerCase()).filter(l => l.length > 24);
+        const dupCount = normLines.length - new Set(normLines).size;
+        if (dupCount > 0) {
+          score += 1;
+          notes.push({ cls: 'warn', msg: `Phát hiện ${dupCount} dòng lặp nội dung — nên gộp để giảm nhiễu context.` });
+        }
+
+        const fenced = (text.match(/```/g) || []).length / 2;
+        if (fenced >= 3) {
+          score += 1;
+          notes.push({ cls: 'warn', msg: `Có ~${Math.floor(fenced)} khối code mẫu trong file rule. Nên chuyển ví dụ sang docs/ thay vì nạp sẵn mọi lượt.` });
+        }
+
+        if (/read the entire file|verbose|restate|greet/i.test(text)) {
+          score += 1;
+          notes.push({ cls: 'bad', msg: 'Có chỉ dẫn khuyến khích đọc cả file hoặc in lời thừa (verbose/greet/restate) — nguyên nhân chính gây tốn token.' });
+        }
+
+        if (!/(diff|line range|tail|compact|PROJECT_STATE|concise|terse)/i.test(text)) {
+          notes.push({ cls: 'warn', msg: 'Chưa thấy quy tắc giới hạn log shell, đọc theo vùng dòng hoặc lưu state chống context rot.' });
+        }
+
+        const gradeEl = $('mGrade');
+        if (score >= 3) {
+          gradeEl.textContent = 'Quá tải';
+          gradeEl.className = 'metric-v bad';
+          $('auditStatus').textContent = 'Cần cắt gọn';
+        } else if (score >= 1) {
+          gradeEl.textContent = 'Cảnh báo';
+          gradeEl.className = 'metric-v warn';
+          $('auditStatus').textContent = 'Có thể tối ưu';
+        } else {
+          gradeEl.textContent = 'Gọn';
+          gradeEl.className = 'metric-v ok';
+          $('auditStatus').textContent = 'Đạt ngưỡng eco';
+        }
+
+        notes.forEach(n => {
+          const li = document.createElement('li');
+          li.className = n.cls;
+          li.textContent = n.msg;
+          findings.appendChild(li);
+        });
+      }
+
+      $('auditInput').addEventListener('input', (e) => runAudit(e.target.value));
+      $('presetBloatBtn').addEventListener('click', () => {
+        $('auditInput').value = BLOAT_SAMPLE;
+        runAudit(BLOAT_SAMPLE);
+      });
+      $('presetSkillBtn').addEventListener('click', async () => {
+        try {
+          const txt = await ensureSkillLoaded();
+          $('auditInput').value = txt;
+          runAudit(txt);
+        } catch {}
+      });
+      $('clearAuditBtn').addEventListener('click', () => {
+        $('auditInput').value = '';
+        runAudit('');
+      });
+    })();
+  </script>
+</body>
+</html>
