@@ -112,6 +112,18 @@
       margin-bottom: 18px;
     }
     .kicker b { color: var(--accent); font-weight: 500; }
+    .skill-switch {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface);
+      margin-bottom: 18px;
+    }
+    .skill-tab {
+      height: 34px; padding: 0 13px; border: none; border-radius: 6px;
+      background: transparent; color: var(--muted); font-family: var(--mono);
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: background .14s, color .14s;
+    }
+    .skill-tab:hover { color: var(--text); }
+    .skill-tab.active { background: var(--text); color: #090A0C; font-weight: 600; }
     h1 {
       font-size: clamp(32px, 4.6vw, 48px);
       font-weight: 700; letter-spacing: -0.038em; line-height: 1.08;
@@ -443,9 +455,14 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="kicker"><b>OSMI SKILL</b> · 84 LINES · ~1,050 TOKENS · SHA-256 VERIFIED</div>
-        <h1>SAVE YOUR TOKEN</h1>
-        <p class="lead">
+        <div class="skill-switch" role="tablist" aria-label="Chọn bộ Skill">
+          <button class="skill-tab active" data-pack="tokens" type="button">1. TOKENS SKILLS</button>
+          <button class="skill-tab" data-pack="memories" type="button">2. MEMORIES SKILLS</button>
+          <button class="skill-tab" data-pack="both" type="button">+ Cài cả 2</button>
+        </div>
+        <div class="kicker" id="heroKicker"><b>TOKENS SKILLS</b> · 84 LINES · ~1,050 TOKENS · SHA-256 VERIFIED</div>
+        <h1 id="heroTitle">SAVE YOUR TOKEN</h1>
+        <p class="lead" id="heroLead">
           1 file <strong>SKILL.md</strong> chuẩn hóa 5 tầng tối ưu token, kiểm soát context window và lập kế hoạch bằng file cho <strong>Antigravity, Claude Code, Codex CLI, OpenCode và Cursor</strong>. Bấm 1 phát chọn agent, cài thẳng vào thư mục chuẩn.
         </p>
         <div class="actions">
@@ -454,7 +471,7 @@
           <a class="btn-secondary" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
         </div>
         <div class="meta-strip">
-          <span>Modes: <code>eco</code> · <code>eco:strict</code> · <code>eco:audit</code></span>
+          <span id="heroModes">Modes: <code>eco</code> · <code>eco:strict</code> · <code>eco:audit</code></span>
           <span>0 deps · 0 telemetry · MIT</span>
         </div>
         <div class="chodev-wrap">
@@ -484,8 +501,12 @@
 
         <div class="tree">
           <a class="tree-row" href="./SKILL.md" target="_blank" rel="noopener">
-            <span class="tree-name">SKILL.md</span>
+            <span class="tree-name">SKILL.md (Tokens)</span>
             <span class="tree-meta">84 lines · 4.2 KB</span>
+          </a>
+          <a class="tree-row" href="./MEMORY_SKILL.md" target="_blank" rel="noopener">
+            <span class="tree-name">MEMORY_SKILL.md (Memory)</span>
+            <span class="tree-meta">73 lines · 3.6 KB</span>
           </a>
           <a class="tree-row" href="./install.sh" target="_blank" rel="noopener">
             <span class="tree-name">install.sh</span>
@@ -495,15 +516,11 @@
             <span class="tree-name">install.ps1</span>
             <span class="tree-meta">Windows PowerShell</span>
           </a>
-          <a class="tree-row" href="https://github.com/youngztommy9725-tech/osmiskill/blob/main/README.md" target="_blank" rel="noopener">
-            <span class="tree-name">README.md</span>
-            <span class="tree-meta">MIT License</span>
-          </a>
         </div>
 
         <div class="kv">
-          <div class="kv-row"><span class="kv-k">Footprint</span><span class="kv-v ok">~1,050 tokens (~4 chars/tok)</span></div>
-          <div class="kv-row"><span class="kv-k">Checksum</span><span class="kv-v" title="SHA-256">e856290e...42a5f00</span></div>
+          <div class="kv-row"><span class="kv-k">Footprint</span><span class="kv-v ok" id="manifestFootprint">~1,050 tokens (~4 chars/tok)</span></div>
+          <div class="kv-row"><span class="kv-k">Checksum</span><span class="kv-v" id="manifestSha" title="SHA-256">e856290e...42a5f00</span></div>
         </div>
 
         <div class="mirror-foot">
@@ -679,18 +696,18 @@
       <div class="sec-head">
         <div>
           <div class="sec-k">04 · Mã nguồn trực tiếp</div>
-          <h2>Inspect SKILL.md</h2>
+          <h2 id="sourceTitle">Inspect SKILL.md (TOKENS SKILLS)</h2>
         </div>
         <div class="panel-btns">
           <a class="copy-mini" href="https://github.com/youngztommy9725-tech/osmiskill" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
-          <a class="copy-mini" href="./SKILL.md" download="SKILL.md">Tải SKILL.md</a>
+          <a class="copy-mini" id="dlSourceLink" href="./SKILL.md" download="SKILL.md">Tải SKILL.md</a>
           <button class="copy-mini" id="copySourceBtn" type="button">Copy</button>
         </div>
       </div>
 
       <div class="cmd-box">
         <div class="os-bar">
-          <span style="font-family: var(--mono); font-size: 11.5px; color: var(--text-2);">/SKILL.md</span>
+          <span id="sourceFileLabel" style="font-family: var(--mono); font-size: 11.5px; color: var(--text-2);">/SKILL.md</span>
           <span id="sourceMeta" style="font-family: var(--mono); font-size: 11.5px; color: var(--muted);">Đang tải...</span>
         </div>
         <pre class="source-pre" id="sourceViewer">Đang tải nội dung SKILL.md...</pre>
@@ -719,6 +736,11 @@
         <button class="modal-close" id="closeModalBtn" type="button" aria-label="Đóng">×</button>
       </div>
       <div class="modal-body">
+        <div class="skill-switch" style="margin-bottom:0;">
+          <button class="skill-tab active" data-pack="tokens" type="button">1. TOKENS</button>
+          <button class="skill-tab" data-pack="memories" type="button">2. MEMORIES</button>
+          <button class="skill-tab" data-pack="both" type="button">+ Cả 2</button>
+        </div>
         <div style="font-size: 13px; color: var(--muted);">Chọn Coding Agent (phím nhanh <code style="font-family:var(--mono); color:var(--text-2);">1–6</code>) để cài thẳng vào đúng thư mục chuẩn:</div>
         <div class="modal-agents" id="modalAgentGrid"></div>
         <div class="cmd-box">
@@ -749,23 +771,62 @@
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
-      const SHA256 = 'e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00';
       const BASE = window.location.origin && window.location.origin.startsWith('http')
         ? window.location.origin
         : 'https://osmiskill.vercel.app';
 
+      const PACKS = {
+        tokens: {
+          slug: 'save-your-token',
+          file: './SKILL.md',
+          label: 'SKILL.md',
+          kicker: '<b>TOKENS SKILLS</b> · 84 LINES · ~1,050 TOKENS · SHA-256 VERIFIED',
+          title: 'SAVE YOUR TOKEN',
+          lead: '1 file <strong>SKILL.md</strong> chuẩn hóa 5 tầng tối ưu token, kiểm soát context window và lập kế hoạch bằng file cho <strong>Antigravity, Claude Code, Codex CLI, OpenCode và Cursor</strong>. Bấm 1 phát chọn agent, cài thẳng vào thư mục chuẩn.',
+          modes: 'Modes: <code>eco</code> · <code>eco:strict</code> · <code>eco:audit</code>',
+          footprint: '~1,050 tokens (~4 chars/tok)',
+          sha: 'e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00',
+          sourceTitle: 'Inspect SKILL.md (TOKENS SKILLS)'
+        },
+        memories: {
+          slug: 'osmi-memory',
+          file: './MEMORY_SKILL.md',
+          label: 'MEMORY_SKILL.md',
+          kicker: '<b>MEMORIES SKILLS</b> · 73 LINES · ~900 TOKENS · ZERO VECTOR DB',
+          title: 'OSMI MEMORY',
+          lead: 'Bộ nhớ dài hạn local-first (<code>MEMORY.md</code> · <code>PROJECT_STATE.md</code> · <code>MISTAKES.md</code>) giúp agent nhớ xuyên phiên, sống sót sau <code>/compact</code>, <strong>chống lặp lại lỗi đã fail</strong> và chặn tuyệt đối lộ secret/PII.',
+          modes: 'Modes: <code>mem</code> · <code>mem:search</code> · <code>mem:prune</code>',
+          footprint: '~900 tokens (~4 chars/tok)',
+          sha: 'b5f9a7fce1606e255988b14c753edd8c4789c54529003df3411ea918db0de547',
+          sourceTitle: 'Inspect MEMORY_SKILL.md (MEMORIES SKILLS)'
+        },
+        both: {
+          slug: 'save-your-token + osmi-memory',
+          file: './SKILL.md',
+          label: 'SKILL.md',
+          kicker: '<b>FULL SUITE</b> · TOKENS SKILLS + MEMORIES SKILLS · 2 FILES',
+          title: 'TOKENS + MEMORIES',
+          lead: 'Cài đồng thời cả <strong>SAVE YOUR TOKEN</strong> (tối ưu token + context) và <strong>OSMI MEMORY</strong> (nhớ dự án dài hạn + chống lặp lỗi cũ) vào đúng thư mục chuẩn chỉ với 1 lệnh duy nhất.',
+          modes: 'Modes: <code>eco</code> · <code>eco:strict</code> · <code>mem</code> · <code>mem:search</code>',
+          footprint: '~1,950 tokens (2 skills)',
+          sha: 'e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00',
+          sourceTitle: 'Inspect SKILL.md (TOKENS SKILLS)'
+        }
+      };
+
       const AGENTS = [
-        { id: 'antigravity', key: '1', name: 'Antigravity / OsmiCLI', path: '~/.agent/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
-        { id: 'claude',      key: '2', name: 'Claude Code',           path: '~/.claude/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
-        { id: 'codex',       key: '3', name: 'Codex CLI',             path: '~/.codex/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
-        { id: 'opencode',    key: '4', name: 'OpenCode',              path: '~/.config/opencode/skills/save-your-token/SKILL.md', subdir: 'save-your-token', file: 'SKILL.md' },
-        { id: 'cursor',      key: '5', name: 'Cursor (Project)',      path: './.cursor/rules/save-your-token.mdc', subdir: '', file: 'save-your-token.mdc' },
-        { id: 'all',         key: '6', name: 'All Global Agents',     path: 'Antigravity + Claude + Codex + OpenCode', subdir: 'save-your-token', file: 'SKILL.md' }
+        { id: 'antigravity', key: '1', name: 'Antigravity / OsmiCLI', base: '~/.agent/skills', cursor: false },
+        { id: 'claude',      key: '2', name: 'Claude Code',           base: '~/.claude/skills', cursor: false },
+        { id: 'codex',       key: '3', name: 'Codex CLI',             base: '~/.codex/skills', cursor: false },
+        { id: 'opencode',    key: '4', name: 'OpenCode',              base: '~/.config/opencode/skills', cursor: false },
+        { id: 'cursor',      key: '5', name: 'Cursor (Project)',      base: './.cursor/rules', cursor: true },
+        { id: 'all',         key: '6', name: 'All Global Agents',     base: 'Antigravity + Claude + Codex + OpenCode', cursor: false }
       ];
 
+      let activePack = 'tokens';
       let activeAgent = 'antigravity';
       let activeOs = /Win/i.test(navigator.platform || '') ? 'win' : 'unix';
-      let skillText = '';
+      const skillCache = {};
       let toastTimer = null;
 
       function showToast(msg) {
@@ -780,11 +841,18 @@
         return AGENTS.find(a => a.id === id) || AGENTS[0];
       }
 
-      function getInstallCmd(agentId, os) {
+      function getAgentPath(a, packKey) {
+        const slug = packKey === 'memories' ? 'osmi-memory' : (packKey === 'both' ? '{save-your-token,osmi-memory}' : 'save-your-token');
+        if (a.id === 'all') return `${a.base} (${slug})`;
+        if (a.cursor) return `${a.base}/${slug}.mdc`;
+        return `${a.base}/${slug}/SKILL.md`;
+      }
+
+      function getInstallCmd(agentId, os, packKey) {
         if (os === 'win') {
-          return `$env:OSMI_AGENT="${agentId}"; irm ${BASE}/install.ps1 | iex`;
+          return `$env:OSMI_AGENT="${agentId}"; $env:OSMI_PACK="${packKey}"; irm ${BASE}/install.ps1 | iex`;
         }
-        return `curl -fsSL ${BASE}/install.sh | sh -s -- ${agentId}`;
+        return `curl -fsSL ${BASE}/install.sh | sh -s -- ${agentId} ${packKey}`;
       }
 
       function renderAgentButtons(containerId) {
@@ -794,7 +862,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'agent-card' + (a.id === activeAgent ? ' active' : '');
-          btn.innerHTML = `<div class="agent-top"><span class="agent-name">${a.name}</span><span class="agent-key">${a.key}</span></div><span class="agent-path">${a.path}</span>`;
+          btn.innerHTML = `<div class="agent-top"><span class="agent-name">${a.name}</span><span class="agent-key">${a.key}</span></div><span class="agent-path">${getAgentPath(a, activePack)}</span>`;
           btn.addEventListener('click', () => {
             activeAgent = a.id;
             syncInstallUI();
@@ -803,20 +871,52 @@
         });
       }
 
+      function syncPackUI() {
+        const p = PACKS[activePack];
+        $('heroKicker').innerHTML = p.kicker;
+        $('heroTitle').textContent = p.title;
+        $('heroLead').innerHTML = p.lead;
+        $('heroModes').innerHTML = p.modes;
+        $('manifestFootprint').textContent = p.footprint;
+        $('manifestSha').textContent = p.sha.slice(0, 8) + '...' + p.sha.slice(-7);
+        $('copySkillBtn').textContent = activePack === 'memories' ? 'Copy MEMORY_SKILL.md' : 'Copy SKILL.md';
+        $('sourceTitle').textContent = p.sourceTitle;
+        $('sourceFileLabel').textContent = '/' + p.label;
+        $('dlSourceLink').href = p.file;
+        $('dlSourceLink').download = p.label;
+        $('dlSourceLink').textContent = 'Tải ' + p.label;
+        document.querySelectorAll('.skill-tab').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-pack') === activePack);
+        });
+        ensureSkillLoaded(p.file).catch(() => {
+          $('sourceViewer').textContent = `Không tải được ${p.file}.`;
+          $('sourceMeta').textContent = 'Lỗi tải';
+        });
+        syncInstallUI();
+      }
+
       function syncInstallUI() {
         const ag = getAgent(activeAgent);
-        const cmd = getInstallCmd(activeAgent, activeOs);
+        const cmd = getInstallCmd(activeAgent, activeOs, activePack);
+        const pth = getAgentPath(ag, activePack);
         renderAgentButtons('mainAgentGrid');
         renderAgentButtons('modalAgentGrid');
-        $('inlinePath').textContent = ag.path;
+        $('inlinePath').textContent = pth;
         $('inlineCmd').textContent = cmd;
-        $('modalPath').textContent = ag.path;
+        $('modalPath').textContent = pth;
         $('modalCmd').textContent = cmd;
         $('inlineDlScriptBtn').textContent = activeOs === 'win' ? 'Tải script (.ps1)' : 'Tải script (.sh)';
         document.querySelectorAll('.os-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-os') === activeOs);
         });
       }
+
+      document.querySelectorAll('.skill-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePack = btn.getAttribute('data-pack');
+          syncPackUI();
+        });
+      });
 
       document.querySelectorAll('.os-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -834,15 +934,18 @@
         }
       }
 
-      async function ensureSkillLoaded() {
-        if (skillText) return skillText;
-        const res = await fetch('./SKILL.md');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        skillText = await res.text();
-        const lines = skillText.replace(/\r\n/g, '\n').split('\n').length;
-        $('sourceViewer').textContent = skillText;
-        $('sourceMeta').textContent = `${lines} dòng · ${skillText.length.toLocaleString('vi-VN')} ký tự`;
-        return skillText;
+      async function ensureSkillLoaded(fileUrl) {
+        const url = fileUrl || PACKS[activePack].file;
+        if (!skillCache[url]) {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          skillCache[url] = await res.text();
+        }
+        const txt = skillCache[url];
+        const lines = txt.replace(/\r\n/g, '\n').split('\n').length;
+        $('sourceViewer').textContent = txt;
+        $('sourceMeta').textContent = `${lines} dòng · ${txt.length.toLocaleString('vi-VN')} ký tự`;
+        return txt;
       }
 
       async function saveDirectToFolder() {
@@ -852,17 +955,20 @@
           return;
         }
         try {
-          const content = await ensureSkillLoaded();
           const rootHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-          let targetDir = rootHandle;
-          if (ag.subdir) {
-            targetDir = await rootHandle.getDirectoryHandle(ag.subdir, { create: true });
+          const toWrite = activePack === 'both'
+            ? [['save-your-token', './SKILL.md'], ['osmi-memory', './MEMORY_SKILL.md']]
+            : [[activePack === 'memories' ? 'osmi-memory' : 'save-your-token', PACKS[activePack].file]];
+          for (const [slug, url] of toWrite) {
+            const content = await ensureSkillLoaded(url);
+            const targetDir = ag.cursor ? rootHandle : await rootHandle.getDirectoryHandle(slug, { create: true });
+            const fname = ag.cursor ? `${slug}.mdc` : 'SKILL.md';
+            const fh = await targetDir.getFileHandle(fname, { create: true });
+            const w = await fh.createWritable();
+            await w.write(content);
+            await w.close();
           }
-          const fileHandle = await targetDir.getFileHandle(ag.file, { create: true });
-          const writable = await fileHandle.createWritable();
-          await writable.write(content);
-          await writable.close();
-          showToast(`Đã lưu ${ag.subdir ? ag.subdir + '/' : ''}${ag.file} thành công`);
+          showToast(`Đã lưu ${activePack.toUpperCase()} thành công`);
         } catch (err) {
           if (err && err.name === 'AbortError') return;
           showToast('Không ghi được thư mục — hãy dùng lệnh Auto-Install');
@@ -873,13 +979,13 @@
         const ag = getAgent(activeAgent);
         const isWin = activeOs === 'win';
         const content = isWin
-          ? `$env:OSMI_AGENT="${ag.id}"\nirm ${BASE}/install.ps1 | iex\n`
-          : `#!/usr/bin/env sh\nset -eu\ncurl -fsSL ${BASE}/install.sh | sh -s -- ${ag.id}\n`;
+          ? `$env:OSMI_AGENT="${ag.id}"\n$env:OSMI_PACK="${activePack}"\nirm ${BASE}/install.ps1 | iex\n`
+          : `#!/usr/bin/env sh\nset -eu\ncurl -fsSL ${BASE}/install.sh | sh -s -- ${ag.id} ${activePack}\n`;
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `install-save-your-token-${ag.id}.${isWin ? 'ps1' : 'sh'}`;
+        a.download = `install-osmi-${activePack}-${ag.id}.${isWin ? 'ps1' : 'sh'}`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -913,32 +1019,28 @@
         }
       });
 
-      $('inlineCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs), `Đã copy lệnh cài cho ${getAgent(activeAgent).name}`));
-      $('modalCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs), `Đã copy lệnh cài cho ${getAgent(activeAgent).name}`));
+      $('inlineCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs, activePack), `Đã copy lệnh cài (${activePack}) cho ${getAgent(activeAgent).name}`));
+      $('modalCopyBtn').addEventListener('click', () => copyToClipboard(getInstallCmd(activeAgent, activeOs, activePack), `Đã copy lệnh cài (${activePack}) cho ${getAgent(activeAgent).name}`));
       $('inlineFsBtn').addEventListener('click', saveDirectToFolder);
       $('modalFsBtn').addEventListener('click', saveDirectToFolder);
       $('inlineDlScriptBtn').addEventListener('click', downloadAgentScript);
       $('modalDlBtn').addEventListener('click', downloadAgentScript);
-      $('copyShaBtn').addEventListener('click', () => copyToClipboard(SHA256, 'Đã copy SHA-256'));
+      $('copyShaBtn').addEventListener('click', () => copyToClipboard(PACKS[activePack].sha, 'Đã copy SHA-256'));
 
       $('copySkillBtn').addEventListener('click', async () => {
         try {
           const txt = await ensureSkillLoaded();
-          await copyToClipboard(txt, 'Đã copy toàn bộ SKILL.md');
-        } catch { showToast('Không tải được SKILL.md'); }
+          await copyToClipboard(txt, `Đã copy ${PACKS[activePack].label}`);
+        } catch { showToast('Không tải được file Skill'); }
       });
       $('copySourceBtn').addEventListener('click', async () => {
         try {
           const txt = await ensureSkillLoaded();
-          await copyToClipboard(txt, 'Đã copy SKILL.md');
+          await copyToClipboard(txt, `Đã copy ${PACKS[activePack].label}`);
         } catch {}
       });
 
-      ensureSkillLoaded().catch(() => {
-        $('sourceViewer').textContent = 'Không tải được ./SKILL.md. Hãy mở trực tiếp file SKILL.md.';
-        $('sourceMeta').textContent = 'Lỗi tải';
-      });
-      syncInstallUI();
+      syncPackUI();
 
       // Local Prompt Auditor
       const BLOAT_SAMPLE = [

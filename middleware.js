@@ -61,8 +61,8 @@ export default function middleware(request) {
 
   const ip = getClientIp(request);
 
-  // Allow direct CLI fetch (curl/wget/PowerShell) for SKILL.md, install.sh, install.ps1 with rate limit
-  const isCliDist = url.pathname === '/SKILL.md' || url.pathname === '/install.sh' || url.pathname === '/install.ps1';
+  // Allow direct CLI fetch (curl/wget/PowerShell) for SKILL.md, MEMORY_SKILL.md, install.sh, install.ps1 with rate limit
+  const isCliDist = url.pathname === '/SKILL.md' || url.pathname === '/MEMORY_SKILL.md' || url.pathname === '/install.sh' || url.pathname === '/install.ps1';
   if (isCliDist) {
     const rl = checkRateLimit(`d:${ip}`, ASSET_LIMIT);
     if (!rl.allowed) {

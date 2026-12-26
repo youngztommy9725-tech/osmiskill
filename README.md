@@ -1,35 +1,22 @@
-# SAVE YOUR TOKEN (`osmiskill`)
+# OSMI SKILLS (`TOKENS SKILLS` + `MEMORIES SKILLS`)
 
-84-line Markdown Agent Skill for token optimization, context-window hygiene, and file-backed planning across **Antigravity / OsmiCLI**, **Claude Code**, **Codex CLI**, **OpenCode**, and **Cursor**.
+Two compact, zero-dependency Markdown Agent Skills for **Antigravity / OsmiCLI**, **Claude Code**, **Codex CLI**, **OpenCode**, and **Cursor**:
 
-- Live site & prompt auditor: https://osmiskill.vercel.app
-- Raw skill: https://osmiskill.vercel.app/SKILL.md
-- SHA-256 (`SKILL.md`): `e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00`
+1. **TOKENS SKILLS (`SAVE YOUR TOKEN` — `SKILL.md`)**: 84 lines · ~1,050 tokens · SHA-256 `e856290e5cf6dcbb83fa9bfd4584327c9eb6e087f6d1a70a93e8e898442a5f00`
+2. **MEMORIES SKILLS (`OSMI MEMORY` — `MEMORY_SKILL.md`)**: 73 lines · ~900 tokens · SHA-256 `b5f9a7fce1606e255988b14c753edd8c4789c54529003df3411ea918db0de547`
+
+- Live Studio: https://osmiskill.vercel.app
 - Zero dependencies · Zero telemetry · MIT License
 
 ## One-line install (macOS / Linux / Termux)
 
 ```sh
-# Interactive picker (Antigravity / Claude / Codex / OpenCode / Cursor / All)
-curl -fsSL https://osmiskill.vercel.app/install.sh | sh
+# Install TOKENS SKILLS
+curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- claude tokens
 
-# Or target a specific agent directly:
-curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- antigravity
-curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- claude
-curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- codex
-curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- all
+# Install MEMORIES SKILLS
+curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- claude memories
+
+# Install BOTH into all detected global agents (Antigravity + Claude + Codex + OpenCode)
+curl -fsSL https://osmiskill.vercel.app/install.sh | sh -s -- all both
 ```
-
-## Windows PowerShell
-
-```powershell
-$env:OSMI_AGENT="claude"; irm https://osmiskill.vercel.app/install.ps1 | iex
-```
-
-## Modes
-- `eco` — balanced token discipline & concise diffs (default)
-- `eco:strict` — telegraphic bullets, mandatory line-range reads, max 25-line shell previews
-- `eco:audit` — audit current repo for ghost-token leaks (`CLAUDE.md`, idle MCPs, verbose test commands)
-
-## License
-MIT
