@@ -720,6 +720,65 @@
       </div>
     </section>
 
+    <section class="block" id="stack">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">05 · Power Stack · Trung thực kỹ thuật</div>
+          <h2>Zero-Dep Skill vs Full Lean Stack</h2>
+          <p class="sec-sub">OSMI SKILLS là lớp kỷ luật thuần Markdown (0 binary, chạy ngay trên cả Android Termux). Khi làm monorepo lớn trên PC/VPS, có thể ghép thêm đúng 1–2 mảnh cứng từ hệ sinh thái mở theo bảng dưới — tránh cài ồ ạt gây phản tác dụng.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Kịch bản</th>
+              <th style="width: 28%;">Khuyến nghị</th>
+              <th>Ghi chú thực tế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mobile / Termux / Repo vừa</strong><span class="tag">&lt;100 files</span></td>
+              <td><code>OSMI SKILLS (TOKENS + MEMORIES)</code></td>
+              <td class="desc">0 phụ thuộc, ~1,950 tokens, cài 2 giây, không tốn RAM/biên dịch binary. Đủ xử lý đa số tác vụ hằng ngày.</td>
+            </tr>
+            <tr>
+              <td><strong>Build &amp; Test liên tục</strong><span class="tag">Shell Heavy</span></td>
+              <td><code>+ RTK (rtk-ai/rtk)</code></td>
+              <td class="desc">Single Rust binary lọc log terminal (<code>git</code>, <code>cargo</code>, <code>vitest</code>) ngay trước khi chạm context window.</td>
+            </tr>
+            <tr>
+              <td><strong>Nhiều MCP / Payload lớn</strong><span class="tag">Tool Heavy</span></td>
+              <td><code>+ context-mode</code></td>
+              <td class="desc">Cách ly output JSON/HTML/log lớn sang sandbox SQLite FTS5 ngoài chat, agent chỉ truy vấn đoạn khớp.</td>
+            </tr>
+            <tr>
+              <td><strong>Monorepo phức tạp</strong><span class="tag">&gt;100 files</span></td>
+              <td><code>+ Graphify / Superpowers</code></td>
+              <td class="desc">Dựng AST knowledge graph thay chuỗi grep dài và ép quy trình spec/TDD chặt cho dự án lớn.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-grid" style="margin-bottom: 0;">
+        <div class="cmp-card">
+          <div class="cmp-head"><span class="cmp-bad">Bẫy #1 · Over-Stacking</span><span style="color:var(--dim);">Phản tác dụng</span></div>
+          <ul class="cmp-list">
+            <li>- Bật đủ 4–5 MCP/plugin cùng lúc trên repo nhỏ khiến schema nền ngốn ngược 5k–15k token trước khi kịp chat.</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-head"><span class="cmp-bad">Bẫy #2 · Chồng Hook lọc</span><span style="color:var(--dim);">Mất stacktrace</span></div>
+          <ul class="cmp-list">
+            <li>- Nén quá tay hoặc chồng 2 lớp lọc output dễ cắt mất dòng lỗi gốc đầu tiên, khiến agent phải chạy lại lệnh tốn gấp đôi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <span>OSMI SKILLS v2.0 · KRYPT / OSMIUM</span>
       <div class="foot-links">
