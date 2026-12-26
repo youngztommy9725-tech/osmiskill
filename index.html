@@ -1141,7 +1141,12 @@
         const norm = lines.map(l => l.trim().toLowerCase()).filter(l => l.length > 24);
         const dup = norm.length - new Set(norm).size;
         if (dup > 0) { score += 1; notes.push({ cls: 'warn', msg: `Phát hiện ${dup} dòng trùng nội dung.` }); }
-        if (/read the entire file|verbose|restate|greet/i.test(text)) { score += 1; notes.push({ cls: 'bad', msg: 'Có chỉ dẫn khuyến khích đọc cả file hoặc in lời thừa.' }); }
+
+        const hasBloatDirective = lines.some(l =>
+          /(read the entire file|always greet|write verbose|verbose summaries|restate their question|explain every single step)/i.test(l) &&
+          !/(skip|never|don't|do not|avoid|bound|drop|without)\b/i.test(l)
+        );
+        if (hasBloatDirective) { score += 1; notes.push({ cls: 'bad', msg: 'Có chỉ dẫn khuyến khích đọc cả file hoặc in lời thừa.' }); }
         if (!/(diff|line range|tail|compact|PROJECT_STATE|MISTAKES|concise|terse)/i.test(text)) { notes.push({ cls: 'warn', msg: 'Chưa có quy tắc giới hạn log shell hoặc lưu state/memory.' }); }
 
         const g = $('mGrade');
